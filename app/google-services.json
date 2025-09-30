@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "68314784835",
+    "project_id": "lakshayaai",
+    "storage_bucket": "lakshayaai.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:68314784835:android:7b51b598b9569a38d720f6",
+        "android_client_info": {
+          "package_name": "com.example.lakshaya_ai"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD66z5JJHaw8qEFK5ZvL-xjmgll6jSi47U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
