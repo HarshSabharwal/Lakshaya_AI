@@ -5,7 +5,9 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
+        android:usesCleartextTraffic="true"
         android:allowBackup="true"
+        android:networkSecurityConfig="@xml/network_security_config"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
@@ -14,7 +16,8 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Lakshaya_AI">
 
-        <!-- Authentication Activities -->
+
+
         <activity
             android:name=".OtpEntryActivity"
             android:exported="false" />
@@ -29,6 +32,8 @@
 
         <!-- User Details -->
         <activity
+
+
             android:name=".UserDetailsActivity"
             android:exported="false" />
 
