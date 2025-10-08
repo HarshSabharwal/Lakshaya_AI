@@ -5,9 +5,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
-        android:usesCleartextTraffic="true"
-        android:allowBackup="true"
         android:networkSecurityConfig="@xml/network_security_config"
+        android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
@@ -16,13 +15,8 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Lakshaya_AI">
 
-
-
         <activity
-            android:name=".OtpEntryActivity"
-            android:exported="false" />
-        <activity
-            android:name=".PhoneEntryActivity"
+            android:name=".SplashActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -30,10 +24,15 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".OtpEntryActivity"
+            android:exported="false" />
+        <activity
+            android:name=".PhoneEntryActivity"
+            android:exported="false" />
+
         <!-- User Details -->
         <activity
-
-
             android:name=".UserDetailsActivity"
             android:exported="false" />
 
@@ -43,6 +42,9 @@
             android:exported="false" />
         <activity
             android:name=".QuizTenthActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AnalysisActivity"
             android:exported="false" />
 
         <!-- 12th Standard Activities -->

@@ -1,16 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:padding="16dp">
-
-    <Button
-        android:id="@+id/predictBtn"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Predict (send sample payload)" />
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="16dp">
 
     <TextView
         android:id="@+id/resultText"
         android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        android:textSize="18sp"
+        android:padding="12dp"
+        android:text="Predicting..."/>
+
+    <Button
+        android:id="@+id/analysisButton"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textSize="16sp" android:paddingTop="12dp"/>
+        android:text="Continue to Analysis"
+        android:visibility="gone" />
+
 </LinearLayout>
+

@@ -2,46 +2,18 @@ package com.example.lakshaya_ai
 
 import android.content.Intent
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
-import android.view.View
 import android.widget.Button
-import android.widget.TextView
+import android.widget.EditText
+import android.widget.SeekBar
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.airbnb.lottie.LottieAnimationView
-import com.airbnb.lottie.LottieDrawable
-import com.google.android.material.button.MaterialButton
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.firestore.toObject
-
-// Data class to represent the structure of a question document in Firestore
-data class Question(
-    val question: String? = null,
-    val optionA: String? = null,
-    val optionB: String? = null,
-    val optionC: String? = null,
-    val optionD: String? = null
-)
 
 class QuizTenthActivity : AppCompatActivity() {
 
     private lateinit var auth: FirebaseAuth
     private lateinit var db: FirebaseFirestore
-
-    // UI Elements
-    private lateinit var questionCounterTextView: TextView
-    private lateinit var questionTextView: TextView
-    private lateinit var optionA: MaterialButton
-    private lateinit var optionB: MaterialButton
-    private lateinit var optionC: MaterialButton
-    private lateinit var optionD: MaterialButton
-    private lateinit var submitQuizButton: Button
-
-    // Quiz State
-    private var questionList: List<Question> = listOf()
-    private var currentQuestionIndex = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -50,103 +22,83 @@ class QuizTenthActivity : AppCompatActivity() {
         auth = FirebaseAuth.getInstance()
         db = FirebaseFirestore.getInstance()
 
-        // Initialize UI components
-        questionCounterTextView = findViewById(R.id.questionCounterTextView)
-        questionTextView = findViewById(R.id.questionTextView)
-        optionA = findViewById(R.id.optionA)
-        optionB = findViewById(R.id.optionB)
-        optionC = findViewById(R.id.optionC)
-        optionD = findViewById(R.id.optionD)
-        submitQuizButton = findViewById(R.id.submitQuizButton)
-        val lottieBackground = findViewById<LottieAnimationView>(R.id.lottieBackground)
+        val getPredictionButton = findViewById<Button>(R.id.getPredictionButton)
 
-        submitQuizButton.visibility = View.GONE
+        getPredictionButton.setOnClickListener {
+            val bundle = Bundle()
+            var allFieldsValid = true
 
-        val optionClickListener = View.OnClickListener {
-            moveToNextQuestion()
-        }
-        optionA.setOnClickListener(optionClickListener)
-        optionB.setOnClickListener(optionClickListener)
-        optionC.setOnClickListener(optionClickListener)
-        optionD.setOnClickListener(optionClickListener)
+            // Helper function to process each field and update the bundle
+            fun processMarksField(editTextId: Int, key: String) {
+                val inputString = findViewById<EditText>(editTextId).text.toString()
+                val marks = inputString.toIntOrNull()
 
-        submitQuizButton.setOnClickListener {
-            updateQuizStatus()
-        }
-
-        // --- FIXED LOTTIE ANIMATION ---
-        lottieBackground.repeatCount = 0 // Play intro animation once
-        lottieBackground.playAnimation()
-        Handler(Looper.getMainLooper()).postDelayed({
-            if (!isFinishing) {
-                lottieBackground.setAnimation(R.raw.background_loop)
-                lottieBackground.repeatCount = LottieDrawable.INFINITE // Loop background animation
-                lottieBackground.playAnimation()
-            }
-        }, 2000)
-
-        loadQuestions()
-    }
-
-    private fun loadQuestions() {
-        db.collection("quiz_10th").get()
-            .addOnSuccessListener { result ->
-                if (result.isEmpty) {
-                    Toast.makeText(this, R.string.no_questions_found, Toast.LENGTH_LONG).show()
-                    finish()
-                    return@addOnSuccessListener
+                if (marks == null || marks !in 0..100) {
+                    allFieldsValid = false
+                } else {
+                    bundle.putInt(key, marks)
                 }
-                questionList = result.documents.mapNotNull { it.toObject<Question>() }
-                displayCurrentQuestion()
             }
-            .addOnFailureListener { e ->
-                Toast.makeText(this, getString(R.string.error_loading_questions, e.message), Toast.LENGTH_LONG).show()
-                finish()
+
+            fun processLikelinessField(seekBarId: Int, key: String) {
+                val likeliness = findViewById<SeekBar>(seekBarId).progress + 1
+                bundle.putInt(key, likeliness)
             }
-    }
 
-    private fun displayCurrentQuestion() {
-        if (currentQuestionIndex < questionList.size) {
-            val question = questionList[currentQuestionIndex]
-            // --- FIXED STRING CONCATENATION ---
-            questionCounterTextView.text = getString(R.string.question_counter, currentQuestionIndex + 1, questionList.size)
-            questionTextView.text = question.question
-            optionA.text = getString(R.string.option_format, "A", question.optionA)
-            optionB.text = getString(R.string.option_format, "B", question.optionB)
-            optionC.text = getString(R.string.option_format, "C", question.optionC)
-            optionD.text = getString(R.string.option_format, "D", question.optionD)
+            // Process all fields
+            processMarksField(R.id.mathsMarks, "mathsMarks")
+            processLikelinessField(R.id.mathsLikeliness, "mathsLikeliness")
+            processMarksField(R.id.physicsMarks, "physicsMarks")
+            processLikelinessField(R.id.physicsLikeliness, "physicsLikeliness")
+            processMarksField(R.id.chemistryMarks, "chemistryMarks")
+            processLikelinessField(R.id.chemistryLikeliness, "chemistryLikeliness")
+            processMarksField(R.id.biologyMarks, "biologyMarks")
+            processLikelinessField(R.id.biologyLikeliness, "biologyLikeliness")
+            processMarksField(R.id.historyMarks, "historyMarks")
+            processLikelinessField(R.id.historyLikeliness, "historyLikeliness")
+            processMarksField(R.id.civicsMarks, "civicsMarks")
+            processLikelinessField(R.id.civicsLikeliness, "civicsLikeliness")
+            processMarksField(R.id.economicsMarks, "economicsMarks")
+            processLikelinessField(R.id.economicsLikeliness, "economicsLikeliness")
+            processMarksField(R.id.geographyMarks, "geographyMarks")
+            processLikelinessField(R.id.geographyLikeliness, "geographyLikeliness")
+            processMarksField(R.id.englishMarks, "englishMarks")
+            processLikelinessField(R.id.englishLikeliness, "englishLikeliness")
+            processMarksField(R.id.computerScienceMarks, "computerScienceMarks")
+            processLikelinessField(R.id.computerScienceLikeliness, "computerScienceLikeliness")
+
+            if (!allFieldsValid) {
+                Toast.makeText(this, "All marks fields are mandatory. Please enter a value from 0 to 100.", Toast.LENGTH_LONG).show()
+                return@setOnClickListener
+            }
+
+            val intent = Intent(this, TenthActivity::class.java)
+            intent.putExtras(bundle)
+
+            updateQuizStatus(bundle) // Save form data to Firestore
+            startActivity(intent)
+            finish()
         }
     }
 
-    private fun moveToNextQuestion() {
-        currentQuestionIndex++
-        if (currentQuestionIndex < questionList.size) {
-            displayCurrentQuestion()
-        } else {
-            Toast.makeText(this, R.string.end_of_quiz, Toast.LENGTH_SHORT).show()
-            findViewById<View>(R.id.questionCard).visibility = View.GONE
-            questionCounterTextView.text = getString(R.string.quiz_complete)
-            submitQuizButton.visibility = View.VISIBLE
-        }
-    }
-
-    private fun updateQuizStatus() {
-        val userId = auth.currentUser?.uid
-        if (userId == null) {
-            Toast.makeText(this, R.string.error_not_logged_in, Toast.LENGTH_SHORT).show()
-            return
-        }
-
+    private fun updateQuizStatus(inputBundle: Bundle) {
+        val userId = auth.currentUser?.uid ?: return
         val userDocRef = db.collection("logged_in").document(userId)
 
-        userDocRef.update("isQuizGiven", true)
-            .addOnSuccessListener {
-                Toast.makeText(this, R.string.quiz_submitted, Toast.LENGTH_SHORT).show()
-                startActivity(Intent(this, TenthActivity::class.java))
-                finish()
-            }
-            .addOnFailureListener { e ->
-                Toast.makeText(this, getString(R.string.error_submitting_quiz, e.message), Toast.LENGTH_SHORT).show()
+        // Convert bundle to a map to store in Firestore
+        val inputDataMap = mutableMapOf<String, Any>()
+        for (key in inputBundle.keySet()) {
+            inputDataMap[key] = inputBundle.getInt(key)
+        }
+
+        val dataToSave = mapOf(
+            "isQuizGiven" to true,
+            "lastInput" to inputDataMap
+        )
+
+        userDocRef.update(dataToSave)
+            .addOnFailureListener {
+                // Log error or handle silently
             }
     }
 }

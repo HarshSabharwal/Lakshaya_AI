@@ -1,163 +1,99 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0D1B2A"
+    android:background="#F0F4F8"
+    android:fillViewport="true"
     tools:context=".QuizTenthActivity">
 
-    <!-- Lottie Animation Background -->
-    <com.airbnb.lottie.LottieAnimationView
-        android:id="@+id/lottieBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:scaleType="centerCrop"
-        app:lottie_autoPlay="true"
-        app:lottie_rawRes="@raw/background_animation"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <!-- Top Bar -->
-    <ImageView
-        android:id="@+id/backButton"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp"
-        android:src="@drawable/ic_arrow_back"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:tint="@android:color/white"
-        tools:ignore="ContentDescription" />
+        android:orientation="vertical"
+        android:padding="24dp">
 
-    <TextView
-        android:id="@+id/skipButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="16dp"
-        android:text="Skip"
-        android:textColor="@android:color/white"
-        android:textSize="16sp"
-        app:layout_constraintBottom_toBottomOf="@+id/backButton"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/backButton" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Enter Your Details"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#1E293B"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="24dp"/>
 
-    <ProgressBar
-        android:id="@+id/timerProgressBar"
-        style="?android:attr/progressBarStyleHorizontal"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="16dp"
-        android:max="20"
-        android:progress="18"
-        android:progressTint="@android:color/holo_green_light"
-        app:layout_constraintBottom_toBottomOf="@+id/backButton"
-        app:layout_constraintEnd_toStartOf="@+id/skipButton"
-        app:layout_constraintStart_toEndOf="@+id/backButton"
-        app:layout_constraintTop_toTopOf="@+id/backButton" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Maths" style="@style/SubjectLabel"/>
+        <EditText android:id="@+id/mathsMarks" style="@style/MarksInput" android:hint="Maths Marks (0-100)"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="(put 0 if not studied this subject)" style="@style/InstructionalText"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Likeliness (1-5)" style="@style/LikelinessLabel"/>
+        <SeekBar android:id="@+id/mathsLikeliness" style="@style/LikelinessSeekBar"/>
 
-    <TextView
-        android:id="@+id/questionCounterTextView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        tools:text="Question 1 / 10"
-        android:textColor="@android:color/white"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/timerProgressBar" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Physics" style="@style/SubjectLabel"/>
+        <EditText android:id="@+id/physicsMarks" style="@style/MarksInput" android:hint="Physics Marks (0-100)"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="(put 0 if not studied this subject)" style="@style/InstructionalText"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Likeliness (1-5)" style="@style/LikelinessLabel"/>
+        <SeekBar android:id="@+id/physicsLikeliness" style="@style/LikelinessSeekBar"/>
 
-    <!-- Question Card -->
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/questionCard"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="16dp"
-        app:cardCornerRadius="16dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/questionCounterTextView">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Chemistry" style="@style/SubjectLabel"/>
+        <EditText android:id="@+id/chemistryMarks" style="@style/MarksInput" android:hint="Chemistry Marks (0-100)"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="(put 0 if not studied this subject)" style="@style/InstructionalText"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Likeliness (1-5)" style="@style/LikelinessLabel"/>
+        <SeekBar android:id="@+id/chemistryLikeliness" style="@style/LikelinessSeekBar"/>
 
-        <LinearLayout
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Biology" style="@style/SubjectLabel"/>
+        <EditText android:id="@+id/biologyMarks" style="@style/MarksInput" android:hint="Biology Marks (0-100)"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="(put 0 if not studied this subject)" style="@style/InstructionalText"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Likeliness (1-5)" style="@style/LikelinessLabel"/>
+        <SeekBar android:id="@+id/biologyLikeliness" style="@style/LikelinessSeekBar"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="History" style="@style/SubjectLabel"/>
+        <EditText android:id="@+id/historyMarks" style="@style/MarksInput" android:hint="History Marks (0-100)"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="(put 0 if not studied this subject)" style="@style/InstructionalText"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Likeliness (1-5)" style="@style/LikelinessLabel"/>
+        <SeekBar android:id="@+id/historyLikeliness" style="@style/LikelinessSeekBar"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Civics" style="@style/SubjectLabel"/>
+        <EditText android:id="@+id/civicsMarks" style="@style/MarksInput" android:hint="Civics Marks (0-100)"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="(put 0 if not studied this subject)" style="@style/InstructionalText"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Likeliness (1-5)" style="@style/LikelinessLabel"/>
+        <SeekBar android:id="@+id/civicsLikeliness" style="@style/LikelinessSeekBar"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Economics" style="@style/SubjectLabel"/>
+        <EditText android:id="@+id/economicsMarks" style="@style/MarksInput" android:hint="Economics Marks (0-100)"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="(put 0 if not studied this subject)" style="@style/InstructionalText"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Likeliness (1-5)" style="@style/LikelinessLabel"/>
+        <SeekBar android:id="@+id/economicsLikeliness" style="@style/LikelinessSeekBar"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Geography" style="@style/SubjectLabel"/>
+        <EditText android:id="@+id/geographyMarks" style="@style/MarksInput" android:hint="Geography Marks (0-100)"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="(put 0 if not studied this subject)" style="@style/InstructionalText"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Likeliness (1-5)" style="@style/LikelinessLabel"/>
+        <SeekBar android:id="@+id/geographyLikeliness" style="@style/LikelinessSeekBar"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="English" style="@style/SubjectLabel"/>
+        <EditText android:id="@+id/englishMarks" style="@style/MarksInput" android:hint="English Marks (0-100)"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="(put 0 if not studied this subject)" style="@style/InstructionalText"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Likeliness (1-5)" style="@style/LikelinessLabel"/>
+        <SeekBar android:id="@+id/englishLikeliness" style="@style/LikelinessSeekBar"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Computer Science" style="@style/SubjectLabel"/>
+        <EditText android:id="@+id/computerScienceMarks" style="@style/MarksInput" android:hint="Computer Science Marks (0-100)"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="(put 0 if not studied this subject)" style="@style/InstructionalText"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Likeliness (1-5)" style="@style/LikelinessLabel"/>
+        <SeekBar android:id="@+id/computerScienceLikeliness" style="@style/LikelinessSeekBar"/>
+
+        <Button
+            android:id="@+id/getPredictionButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
+            android:layout_marginTop="32dp"
+            android:text="Get Prediction"
+            android:padding="16dp"/>
+    </LinearLayout>
+    <!-- ... other views ... -->
 
-            <TextView
-                android:id="@+id/questionTextView"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="24dp"
-                android:gravity="center"
-                tools:text="In 2017, which player became the leading run scorer of all time in women's ODI cricket?"
-                android:textColor="@android:color/black"
-                android:textSize="18sp" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/optionA"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                tools:text="A. Stefanie Taylor"
-                android:textAlignment="viewStart"
-                android:textColor="@android:color/darker_gray"
-                app:strokeColor="@android:color/darker_gray" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/optionB"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                tools:text="B. Mithali Raj"
-                android:textAlignment="viewStart"
-                android:textColor="@android:color/darker_gray"
-                app:strokeColor="@android:color/darker_gray" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/optionC"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                tools:text="C. Suzie Bates"
-                android:textAlignment="viewStart"
-                android:textColor="@android:color/darker_gray"
-                app:strokeColor="@android:color/darker_gray" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/optionD"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                tools:text="D. Harmanpreet Kaur"
-                android:textAlignment="viewStart"
-                android:textColor="@android:color/darker_gray"
-                app:strokeColor="@android:color/darker_gray" />
-
-        </LinearLayout>
-
-    </com.google.android.material.card.MaterialCardView>
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/submitQuizButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:text="Submit Quiz"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/questionCard" />
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <!-- ... other subjects follow the same pattern ... -->
+</ScrollView>
 
