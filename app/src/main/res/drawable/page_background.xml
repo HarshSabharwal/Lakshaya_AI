@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Base light background color -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/light_background" />
+        </shape>
+    </item>
+    <!-- Royal Blue header area -->
+    <item android:gravity="top">
+        <shape android:shape="rectangle">
+            <size android:height="250dp"/>
+            <solid android:color="@color/royal_blue" />
+        </shape>
+    </item>
+</layer-list>
