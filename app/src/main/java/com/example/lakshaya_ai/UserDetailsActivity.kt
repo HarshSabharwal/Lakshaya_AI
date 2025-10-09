@@ -2,112 +2,107 @@ package com.example.lakshaya_ai
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
+import android.view.animation.AnimationUtils
 import android.widget.Button
 import android.widget.EditText
-import android.widget.RadioButton
 import android.widget.RadioGroup
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.cardview.widget.CardView
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.firestore.toObject
-
-data class User(
-    val name: String = "",
-    val age: String = "",
-    val standard: String = "",
-    val isQuizGiven_10th: Boolean = false,
-    val isQuizGiven_12th: Boolean = false,
-    val isQuizGiven_College: Boolean = false
-)
 
 class UserDetailsActivity : AppCompatActivity() {
 
-    private lateinit var nameEditText: EditText
-    private lateinit var ageEditText: EditText
-    private lateinit var standardRadioGroup: RadioGroup
-    private lateinit var submitButton: Button
-
-    private lateinit var db: FirebaseFirestore
     private lateinit var auth: FirebaseAuth
+    private lateinit var db: FirebaseFirestore
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_user_details)
 
-        nameEditText = findViewById(R.id.nameEditText)
-        ageEditText = findViewById(R.id.ageEditText)
-        standardRadioGroup = findViewById(R.id.standardRadioGroup)
-        submitButton = findViewById(R.id.submitButton)
-
-        db = FirebaseFirestore.getInstance()
         auth = FirebaseAuth.getInstance()
+        db = FirebaseFirestore.getInstance()
 
-        submitButton.setOnClickListener {
-            saveUserDetailsAndRedirect()
+        val nameEditText = findViewById<EditText>(R.id.nameEditText)
+        val ageEditText = findViewById<EditText>(R.id.ageEditText)
+        val standardRadioGroup = findViewById<RadioGroup>(R.id.standardRadioGroup)
+        val submitDetailsButton = findViewById<Button>(R.id.submitDetailsButton)
+
+        // --- Animation Logic ---
+        val title = findViewById<TextView>(R.id.titleTextView)
+        val card = findViewById<CardView>(R.id.detailsCardView)
+
+        val fadeIn = AnimationUtils.loadAnimation(this, R.anim.fade)
+        val slideIn = AnimationUtils.loadAnimation(this, R.anim.slide)
+
+        title.startAnimation(fadeIn)
+        card.startAnimation(slideIn)
+        // --- End Animation Logic ---
+
+        submitDetailsButton.setOnClickListener {
+            val name = nameEditText.text.toString().trim()
+            val ageString = ageEditText.text.toString().trim()
+            val selectedStandardId = standardRadioGroup.checkedRadioButtonId
+
+            if (name.isEmpty() || ageString.isEmpty() || selectedStandardId == -1) {
+                Toast.makeText(this, "Please fill all details.", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            val age = ageString.toInt()
+            val standard = when (selectedStandardId) {
+                R.id.radio_10 -> "10th"
+                R.id.radio_12 -> "12th"
+                R.id.radio_college -> "College"
+                else -> ""
+            }
+
+            saveUserDetailsAndRedirect(name, age, standard)
         }
     }
 
-    private fun saveUserDetailsAndRedirect() {
-        val name = nameEditText.text.toString().trim()
-        val age = ageEditText.text.toString().trim()
-        val selectedRadioButtonId = standardRadioGroup.checkedRadioButtonId
+    private fun saveUserDetailsAndRedirect(name: String, age: Int, standard: String) {
+        val userId = auth.currentUser?.uid
 
-        if (name.isEmpty() || age.isEmpty() || selectedRadioButtonId == -1) {
-            Toast.makeText(this, "Please fill all details", Toast.LENGTH_SHORT).show()
+        if (userId == null) {
+            Toast.makeText(this, "Error: User not logged in.", Toast.LENGTH_SHORT).show()
+            // Optional: Redirect to login
             return
         }
 
-        val selectedRadioButton = findViewById<RadioButton>(selectedRadioButtonId)
-        val standard = selectedRadioButton.text.toString()
+        val userDocRef = db.collection("logged_in").document(userId)
 
-        val userId = auth.currentUser?.uid ?: return
-
-        val userDetails = mapOf(
+        val userDetails = hashMapOf(
             "name" to name,
             "age" to age,
-            "standard" to standard
+            "studyingStandard" to standard,
+            "isQuizGiven" to false // Ensure this is set for new users
         )
 
-        db.collection("logged_in").document(userId)
-            .update(userDetails)
+        userDocRef.update(userDetails as Map<String, Any>)
             .addOnSuccessListener {
-                Toast.makeText(this, "Details saved!", Toast.LENGTH_SHORT).show()
+                Log.d("Firestore", "User details updated for $userId")
 
-                // REDIRECTION LOGIC
-                when (standard) {
-                    "10th" -> navigateBasedOnQuizStatus(userId, "isQuizGiven_10th", QuizTenthActivity::class.java, TenthActivity::class.java)
-                    "12th" -> navigateBasedOnQuizStatus(userId, "isQuizGiven_12th", QuizTwelfthActivity::class.java, TwelfthActivity::class.java)
-                    "College" -> navigateBasedOnQuizStatus(userId, "isQuizGiven_College", QuizCollegeActivity::class.java, CollegeActivity::class.java)
+                // Redirect based on standard
+                val intent = when (standard) {
+                    "10th" -> Intent(this, QuizTenthActivity::class.java)
+                    "12th" -> Intent(this, QuizTwelfthActivity::class.java)
+                    "College" -> Intent(this, QuizCollegeActivity::class.java)
+                    else -> null
+                }
+                if (intent != null) {
+                    startActivity(intent)
+                    finish()
+                } else {
+                    Toast.makeText(this, "An error occurred.", Toast.LENGTH_SHORT).show()
                 }
             }
             .addOnFailureListener { e ->
-                Toast.makeText(this, "Error saving details: ${e.message}", Toast.LENGTH_SHORT).show()
-            }
-    }
-
-    private fun <T: AppCompatActivity, U: AppCompatActivity> navigateBasedOnQuizStatus(userId: String, quizFlag: String, quizActivity: Class<T>, mainActivity: Class<U>) {
-        db.collection("logged_in").document(userId).get()
-            .addOnSuccessListener { document ->
-                val user = document.toObject<User>()
-                val isQuizGiven = when(quizFlag) {
-                    "isQuizGiven_10th" -> user?.isQuizGiven_10th
-                    "isQuizGiven_12th" -> user?.isQuizGiven_12th
-                    "isQuizGiven_College" -> user?.isQuizGiven_College
-                    else -> false
-                }
-
-                if (isQuizGiven == true) {
-                    startActivity(Intent(this, mainActivity))
-                } else {
-                    startActivity(Intent(this, quizActivity))
-                }
-                finish()
-            }
-            .addOnFailureListener {
-                // If we can't read the status, send them to the quiz just in case
-                startActivity(Intent(this, quizActivity))
-                finish()
+                Log.w("Firestore", "Error updating user details", e)
+                Toast.makeText(this, "Failed to save details: ${e.message}", Toast.LENGTH_SHORT).show()
             }
     }
 }

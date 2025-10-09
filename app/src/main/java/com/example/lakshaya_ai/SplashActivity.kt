@@ -4,6 +4,8 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.view.animation.AnimationUtils
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
@@ -13,6 +15,12 @@ class SplashActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_splash)
+
+        // Find the TextView and apply the animation
+        val appNameTextView = findViewById<TextView>(R.id.appNameTextView)
+        val textAnimation = AnimationUtils.loadAnimation(this, R.anim.splash_animation)
+        appNameTextView.startAnimation(textAnimation)
+
         checkUserStatus()
     }
 
@@ -33,16 +41,12 @@ class SplashActivity : AppCompatActivity() {
                             val isQuizGiven = docSnapshot.getBoolean("isQuizGiven") ?: false
 
                             if (isQuizGiven) {
-                                // If form is completed, get name and last inputs for the analysis page
                                 val name = docSnapshot.getString("name") ?: "User"
-                                // Firestore retrieves numbers as Long, so we cast to Map<String, Long>
                                 val lastInput = docSnapshot.get("lastInput") as? Map<String, Long>
-
                                 val bundle = Bundle()
                                 lastInput?.forEach { (key, value) ->
                                     bundle.putInt(key, value.toInt())
                                 }
-
                                 val intent = Intent(this, AnalysisActivity::class.java).apply {
                                     putExtra("USER_NAME", name)
                                     putExtras(bundle)
@@ -65,7 +69,7 @@ class SplashActivity : AppCompatActivity() {
                         navigateTo(PhoneEntryActivity::class.java)
                     }
             }
-        }, 2000)
+        }, 3000) // Increased delay to 3 seconds to let animations play
     }
 
     private fun <T : AppCompatActivity> navigateTo(activityClass: Class<T>) {

@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
+    <!-- Primary Theme Colors -->
+    <color name="royal_blue">#4169E1</color>
+    <color name="emerald_green">#50C878</color>
+
+    <!-- Text & Icon Colors -->
     <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="gray_700">#374151</color>
+    <color name="gray_500">#6B7280</color>
+
+    <!-- Background Colors -->
+    <color name="light_background">#F9FAFB</color>
 </resources>
