@@ -2,10 +2,14 @@ package com.example.lakshaya_ai
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.View
-import androidx.appcompat.app.AppCompatActivity
+import android.view.animation.AnimationUtils
 import android.widget.Button
 import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import androidx.cardview.widget.CardView
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -14,41 +18,55 @@ class TenthActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_tenth)
-        val resultTextView = findViewById<TextView>(R.id.resultText)
-        val analysisButton = findViewById<Button>(R.id.analysisButton)
 
-        // Get the bundle of user inputs
-        val userInputBundle = intent.extras
+        val resultText = findViewById<TextView>(R.id.resultText)
+        val resultCardView = findViewById<CardView>(R.id.resultCardView)
+        val continueButton = findViewById<Button>(R.id.continueButton)
+        val headerTextView = findViewById<TextView>(R.id.headerTextView)
 
-        if (userInputBundle == null) {
-            resultTextView.text = "Error: No input data received."
+        // Start initial animations
+        headerTextView.visibility = View.VISIBLE
+        val headerAnim = AnimationUtils.loadAnimation(this, R.anim.fade)
+        headerTextView.startAnimation(headerAnim)
+
+        resultText.text = "Predicting..."
+
+        val bundle = intent.extras
+        if (bundle == null) {
+            resultText.text = "Error: No input data provided."
             return
         }
 
-        // Construct the payload from the bundle
         val payload = mapOf(
-            "Maths_Marks" to userInputBundle.getInt("mathsMarks"),
-            "Physics_Marks" to userInputBundle.getInt("physicsMarks"),
-            "Chemistry_Marks" to userInputBundle.getInt("chemistryMarks"),
-            "Biology_Marks" to userInputBundle.getInt("biologyMarks"),
-            "History_Marks" to userInputBundle.getInt("historyMarks"),
-            "Civics_Marks" to userInputBundle.getInt("civicsMarks"),
-            "Economics_Marks" to userInputBundle.getInt("economicsMarks"),
-            "Geography_Marks" to userInputBundle.getInt("geographyMarks"),
-            "English_Marks" to userInputBundle.getInt("englishMarks"),
-            "Computer_Science_Marks" to userInputBundle.getInt("computerScienceMarks"),
-
-            "Maths_Likeliness" to userInputBundle.getInt("mathsLikeliness"),
-            "Physics_Likeliness" to userInputBundle.getInt("physicsLikeliness"),
-            "Chemistry_Likeliness" to userInputBundle.getInt("chemistryLikeliness"),
-            "Biology_Likeliness" to userInputBundle.getInt("biologyLikeliness"),
-            "History_Likeliness" to userInputBundle.getInt("historyLikeliness"),
-            "Civics_Likeliness" to userInputBundle.getInt("civicsLikeliness"),
-            "Economics_Likeliness" to userInputBundle.getInt("economicsLikeliness"),
-            "Geography_Likeliness" to userInputBundle.getInt("geographyLikeliness"),
-            "English_Likeliness" to userInputBundle.getInt("englishLikeliness"),
-            "Computer_Science_Likeliness" to userInputBundle.getInt("computerScienceLikeliness")
+            "Maths_Marks" to bundle.getInt("mathsMarks"),
+            "Physics_Marks" to bundle.getInt("physicsMarks"),
+            "Chemistry_Marks" to bundle.getInt("chemistryMarks"),
+            "Biology_Marks" to bundle.getInt("biologyMarks"),
+            "History_Marks" to bundle.getInt("historyMarks"),
+            "Civics_Marks" to bundle.getInt("civicsMarks"),
+            "Economics_Marks" to bundle.getInt("economicsMarks"),
+            "Geography_Marks" to bundle.getInt("geographyMarks"),
+            "English_Marks" to bundle.getInt("englishMarks"),
+            "Computer_Science_Marks" to bundle.getInt("computerScienceMarks"),
+            "Maths_Likeliness" to bundle.getInt("mathsLikeliness"),
+            "Physics_Likeliness" to bundle.getInt("physicsLikeliness"),
+            "Chemistry_Likeliness" to bundle.getInt("chemistryLikeliness"),
+            "Biology_Likeliness" to bundle.getInt("biologyLikeliness"),
+            "History_Likeliness" to bundle.getInt("historyLikeliness"),
+            "Civics_Likeliness" to bundle.getInt("civicsLikeliness"),
+            "Economics_Likeliness" to bundle.getInt("economicsLikeliness"),
+            "Geography_Likeliness" to bundle.getInt("geographyLikeliness"),
+            "English_Likeliness" to bundle.getInt("englishLikeliness"),
+            "Computer_Science_Likeliness" to bundle.getInt("computerScienceLikeliness")
         )
+
+        // Delay card animation for a better effect
+        Handler(Looper.getMainLooper()).postDelayed({
+            resultCardView.visibility = View.VISIBLE
+            val cardAnim = AnimationUtils.loadAnimation(this, R.anim.slide)
+            resultCardView.startAnimation(cardAnim)
+        }, 500) // 0.5-second delay
+
 
         Network.api.predict(payload).enqueue(object : Callback<PredictionResponse> {
             override fun onResponse(
@@ -61,25 +79,37 @@ class TenthActivity : AppCompatActivity() {
                     val top3 = res.top3.joinToString("\n") {
                         "- ${it.stream}: ${String.format("%.1f", it.prob * 100)}%"
                     }
-                    resultTextView.text = "🎓 Stream: ${res.recommended_stream}\nConfidence: $conf%\n\nTop 3:\n$top3"
-                    // Make the analysis button visible after showing the result
-                    analysisButton.visibility = View.VISIBLE
+                    resultText.text = "🎓 Recommended Stream:\n${res.recommended_stream}\n\nConfidence: $conf%\n\nTop 3 Choices:\n$top3"
+                    headerTextView.text = "Here Is Your Path!"
                 } else {
-                    resultTextView.text = "Server Error: ${response.code()}"
+                    resultText.text = "Server Error: ${response.code()}"
+                    headerTextView.text = "An Error Occurred"
                 }
+                revealContinueButton()
             }
 
             override fun onFailure(call: Call<PredictionResponse>, t: Throwable) {
-                resultTextView.text = "Network Error: ${t.message}"
+                resultText.text = "Network Error: ${t.message}"
+                headerTextView.text = "An Error Occurred"
+                revealContinueButton()
             }
         })
 
-        analysisButton.setOnClickListener {
-            val intent = Intent(this@TenthActivity, AnalysisActivity::class.java)
-            // Pass the user's original input data to the analysis screen
-            intent.putExtras(userInputBundle)
+        continueButton.setOnClickListener {
+            val intent = Intent(this, AnalysisActivity::class.java)
+            intent.putExtras(bundle)
             startActivity(intent)
         }
+    }
+
+    private fun revealContinueButton() {
+        // Delay and animate the continue button after the response
+        Handler(Looper.getMainLooper()).postDelayed({
+            val continueButton = findViewById<Button>(R.id.continueButton)
+            continueButton.visibility = View.VISIBLE
+            val buttonAnim = AnimationUtils.loadAnimation(this, R.anim.fade)
+            continueButton.startAnimation(buttonAnim)
+        }, 800) // 0.8-second delay
     }
 }
 

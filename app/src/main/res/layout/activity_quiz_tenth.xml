@@ -1,9 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/page_background">
+    android:background="@drawable/quiz_background"
+    tools:context=".QuizTenthActivity">
+
+    <!-- Fullscreen Looping Background Animation -->
+    <com.airbnb.lottie.LottieAnimationView
+        android:id="@+id/backgroundAnimationView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        app:lottie_autoPlay="true"
+        app:lottie_loop="true"
+        app:lottie_rawRes="@raw/background_loop" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -16,22 +28,13 @@
             android:orientation="vertical"
             android:padding="24dp">
 
-            <com.airbnb.lottie.LottieAnimationView
-                android:id="@+id/marksAnimationView"
-                android:layout_width="160dp"
-                android:layout_height="160dp"
-                android:layout_gravity="center_horizontal"
-                app:lottie_rawRes="@raw/profile_animation"
-                app:lottie_autoPlay="true"
-                app:lottie_loop="true"/>
-
             <TextView
                 android:id="@+id/titleTextView"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:text="Your Academic Profile"
-                android:textColor="@color/white"
+                android:textColor="#2B332A"
                 android:textSize="24sp"
                 android:textStyle="bold"
                 android:layout_marginTop="8dp"/>
@@ -42,6 +45,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="#E6FFFFFF"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="8dp">
 
