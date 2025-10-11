@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Base Royal Blue Background -->
+    <item android:drawable="@color/royal_blue" />
+
+    <!-- Large, subtle diagonal stripe -->
+    <item
+        android:width="800dp"
+        android:height="250dp"
+        android:gravity="center">
+        <rotate
+            android:fromDegrees="45"
+            android:pivotX="50%"
+            android:pivotY="50%">
+            <shape android:shape="rectangle">
+                <solid android:color="#22FFFFFF" /> <!-- Very transparent white -->
+            </shape>
+        </rotate>
+    </item>
+
+    <!-- Smaller, more defined diagonal stripe -->
+    <item
+        android:width="800dp"
+        android:height="80dp"
+        android:gravity="center">
+        <rotate
+            android:fromDegrees="45"
+            android:pivotX="50%"
+            android:pivotY="50%">
+            <shape android:shape="rectangle">
+                <solid android:color="#44FFFFFF" /> <!-- Semi-transparent white -->
+            </shape>
+        </rotate>
+    </item>
+
+    <!-- Corner accent shape (bottom left) -->
+    <item
+        android:width="200dp"
+        android:height="400dp"
+        android:gravity="bottom|start"
+        android:bottom="-200dp"
+        android:left="-100dp">
+        <rotate
+            android:fromDegrees="45"
+            android:pivotX="0%"
+            android:pivotY="100%">
+            <shape android:shape="rectangle">
+                <solid android:color="#33FFFFFF" />
+            </shape>
+        </rotate>
+    </item>
+
+</layer-list>
