@@ -8,70 +8,68 @@
     tools:context=".TenthActivity">
 
     <TextView
-        android:id="@+id/headerTextView"
+        android:id="@+id/titleTextView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="80dp"
-        android:gravity="center"
-        android:paddingHorizontal="24dp"
-        android:text="Analyzing Your Potential..."
+        android:layout_marginTop="48dp"
+        android:text="Your Recommended Stream"
         android:textColor="@color/white"
-        android:textSize="28sp"
-        android:textStyle="bold"
-        android:visibility="invisible" />
+        android:textSize="24sp"
+        android:textStyle="bold" />
 
     <androidx.cardview.widget.CardView
-        android:id="@+id/resultCardView"
+        android:id="@+id/resultCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_centerInParent="true"
-        android:layout_marginHorizontal="24dp"
-        app:cardBackgroundColor="@color/white"
-        app:cardCornerRadius="24dp"
-        app:cardElevation="16dp"
-        android:visibility="invisible">
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="10dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center"
             android:orientation="vertical"
             android:padding="24dp">
 
             <com.airbnb.lottie.LottieAnimationView
                 android:id="@+id/resultAnimationView"
-                android:layout_width="160dp"
-                android:layout_height="160dp"
+                android:layout_width="150dp"
+                android:layout_height="150dp"
+                android:layout_gravity="center_horizontal"
                 app:lottie_autoPlay="true"
-                app:lottie_loop="false"
+                app:lottie_loop="true"
                 app:lottie_rawRes="@raw/result_animation" />
 
             <TextView
                 android:id="@+id/resultText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
                 android:gravity="center"
-                android:minLines="5"
-                android:paddingTop="16dp"
-                android:textColor="@color/royal_blue"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+                android:minLines="4"
+                android:text="Analyzing..."
+                android:textColor="#334155"
+                android:textSize="16sp" />
+
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 
     <Button
         android:id="@+id/continueButton"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
-        android:layout_marginHorizontal="24dp"
-        android:layout_marginBottom="40dp"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="32dp"
         android:backgroundTint="@color/emerald_green"
+        android:paddingStart="32dp"
+        android:paddingEnd="32dp"
         android:text="Continue to Analysis"
-        android:textColor="@color/white"
-        app:cornerRadius="16dp"
-        android:visibility="invisible" />
+        android:visibility="gone"
+        tools:visibility="visible" />
 
 </RelativeLayout>
 
